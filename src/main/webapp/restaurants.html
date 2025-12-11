@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Food Delivery - Restaurants</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header container" style="padding-top:16px;padding-bottom:0">
+    <div class="brand">
+      <!-- If you don't want a logo, keep it minimal (text brand) -->
+      <h1 class="brand-name" style="margin:0;font-weight:800;color:var(--orange)">FoodExpress</h1>
+    </div>
+    <div class="header-actions">
+      <div id="cartCountHeader" class="cart-mini">Cart: <span id="cartCountNumHeader">0</span></div>
+      <button id="viewCheckoutBtnHeader" class="btn small" style="background:var(--accent-2)">View / Checkout</button>
+    </div>
+    
+
+  </header>
+
+  <div class="hero container" style="margin-top:18px">
+    <div class="hero-left">
+      <h2>Discover local restaurants — <span class="accent">hot</span> & fresh</h2>
+      <p class="lead">Choose your favourite cuisine and taste the best food in town. Tap any card to view menu.</p>
+     
+    </div>
+     <div class="hero-right">
+       <img src="images/hero-small.jpg" alt="Delicious food" style="width:140px;border-radius:12px;box-shadow:var(--shadow)">
+     </div>
+  </div>
+
+  <main class="container">
+    <h3 class="section-title">Restaurants</h3>
+
+    <div id="restList" class="restaurant-grid">
+      <!-- JS will populate cards here. -->
+    </div>
+     
+     <div style="text-align:center; margin: 40px 0;">
+  <a href="home.html" class="btn big-btn">Back to Home</a>
+</div>
+     
+  </main>
+
+  <!-- Shared cart drawer + checkout modal are added in home.html too,
+       but include a simple cart drawer here also so pages work independently. -->
+
+  <div id="drawerBackdrop" class="drawer-backdrop" style="display:none"></div>
+
+  <div id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Cart / Checkout</h3>
+      <button id="closeCart" class="drawer-close">✕</button>
+    </div>
+    <div id="cartItemsContainer" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>Grand Total:</div>
+        <div style="font-weight:700;font-size:16px">₹<span id="cartTotal">0.00</span></div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:10px;justify-content:space-between;">
+        <button id="clearCartBtn" class="btn" style="background:#ef4444">Clear Cart</button>
+        <div style="display:flex;gap:8px">
+          <button id="checkoutBtnDrawer" class="btn" style="background:var(--accent-2);">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal copy (for pages that don't load home.html) -->
+  <div id="checkoutModal" class="drawer-backdrop" style="display:none;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:12px;padding:20px;max-width:560px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.18)">
+      <h3 style="margin-top:0">Enter delivery & contact details</h3>
+      <form id="checkoutForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input id="custName" name="customer_name" placeholder="Full name" required style="padding:10px;border-radius:8px;border:1px solid #e6e6e6"/>
+          <input id="custPhone" name="phone" placeholder="Phone" required style="padding:10px;border-radius:8px;border:1px solid #e6e6e6"/>
+        </div>
+        <textarea id="custAddress" name="address" placeholder="Delivery address" rows="3" required style="width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid #e6e6e6"></textarea>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <small class="muted">We will call to confirm delivery time.</small>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="cancelCheckout" class="btn" style="background:#ef4444">Cancel</button>
+            <button type="submit" id="confirmOrderBtn" class="btn" style="background:var(--accent-2)">Place Order</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+   <!-- include the shared app logic first -->
+  <script src="js/app.js"></script>
+
+  <!-- page-specific initialisation (runs after app.js loaded) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // If restList is present on this page, ask app.js to load restaurants.
+      var restListEl = document.getElementById('restList');
+      if (restListEl) {
+        // loadRestaurantsInto is provided by app.js
+        try {
+          loadRestaurantsInto('#restList');
+        } catch (err) {
+          console.error('Failed to load restaurants:', err);
+          restListEl.innerHTML = '<p class="empty-msg">Failed to load restaurants (see console)</p>';
+        }
+      }
+
+      // Wire header cart open button if present
+      var openCartBtn = document.getElementById('viewCheckoutBtnHeader') || document.getElementById('viewCheckoutBtn');
+      if (openCartBtn && typeof openCartBtn.addEventListener === 'function') {
+        openCartBtn.addEventListener('click', function(e){ e.preventDefault(); if (typeof openCartDrawer === 'function') openCartDrawer(); });
+      }
+    });
+  </script>
+
+</body>
+</html>
